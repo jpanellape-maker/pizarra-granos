@@ -1,0 +1,22 @@
+name: Leer la pizarra
+on:
+  schedule:                       # hora de Londres: 8:20 y 14:20 de Argentina, de lunes a viernes
+    - cron: "20 11 * * 1-5"
+    - cron: "20 17 * * 1-5"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  leer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 leer.py
+      - run: |
+          git add precios.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Pizarra al día"
+          git push

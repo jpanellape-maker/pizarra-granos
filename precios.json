@@ -1,0 +1,12 @@
+{
+ "camara": "Rosario",
+ "unidad": "pesos por tonelada",
+ "fuente": "https://news.agrofy.com.ar/granos/precios-pizarra",
+ "ruedas": {
+  "2026-12-18": {
+   "Trigo": 323000.0,
+   "Maíz": 290700.0,
+   "Soja": 570000.0
+  }
+ }
+}
